@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buddy Mayhem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Buddy Mayhem</h1>
+  <output id="current"></output>
+  <button id="hand">✋ Grab</button>
+  <button id="pause">⏸ Pause</button>
+  <button id="reset">↻ Reset</button>
+  <button id="sound">🔊</button>
+  <button id="openSet">⚙ Customize</button>
+  <button id="drawer">🧰 Weapons</button>
+</header>
+<main>
+  <canvas id="game" aria-label="Physics playground"></canvas>
+  <aside id="inv">
+    <input id="search" type="search" placeholder="Search weapons" aria-label="Search weapons">
+    <nav id="tabs"></nav>
+    <div id="grid"></div>
+  </aside>
+</main>
+<dialog id="settings">
+  <h2>Your buddy</h2>
+  <input id="file" type="file" accept="image/png,image/jpeg">
+  <div id="crop" hidden>
+    <canvas id="cropView" width="240" height="240"></canvas>
+    <label>Zoom <input id="zoom" type="range" min="1" max="4" step=".05" value="1"></label>
+    <label><input id="keep" type="checkbox"> Save this image on this device</label>
+    <button id="apply">Put on buddy</button>
+  </div>
+  <button id="remove">Restore default face</button>
+  <h2>Settings</h2>
+  <label>Master volume <input id="master" type="range" min="0" max="1" step=".05"></label>
+  <label>Effects volume <input id="fx" type="range" min="0" max="1" step=".05"></label>
+  <label>Particles <select id="quality"><option value="80">Low</option><option value="250">Medium</option><option value="500">High</option></select></label>
+  <label><input id="shake" type="checkbox"> Screen shake</label>
+  <button id="defaults">Reset settings</button>
+  <button id="close">Done</button>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
